@@ -1,16 +1,17 @@
 /* Health Facility Institute — page behaviour
-   Views are <section data-view> blocks in index.html. The URL hash picks one:
-   #symposium shows the Symposium view; #dates shows the view containing #dates
-   and scrolls to it. With JavaScript off, every view simply shows in sequence. */
+   Views are <section data-view> blocks. The URL hash picks one through
+   html[data-v]: #symposium shows the Symposium view; #dates shows the view
+   that contains #dates and scrolls to it. A tiny script in <head> sets
+   data-v before first paint, so the right view appears with no flash.
+   With JavaScript off, every view shows in sequence. */
 {
   const root = document.documentElement;
-  root.classList.add('js');
-
   const views = [...document.querySelectorAll('[data-view]')];
-  const navLinks = [...document.querySelectorAll('.nav a')];
+  const navLinks = [...document.querySelectorAll('.nav a:not(.cta)')];
   const menu = document.getElementById('menu');
   const nav = document.getElementById('nav');
   const baseTitle = document.title;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const setMenu = open => {
     menu.setAttribute('aria-expanded', String(open));
@@ -22,7 +23,7 @@
     const el = id ? document.getElementById(id) : null;
     if (el && !el.closest('[data-view]')) { el.focus(); return; } // e.g. skip link to #main
     const view = el ? el.closest('[data-view]') : views[0];
-    views.forEach(v => { v.hidden = v !== view; });
+    root.dataset.v = view.id;
     navLinks.forEach(a => {
       if (a.getAttribute('href') === '#' + view.id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -30,15 +31,32 @@
     const h1 = view.querySelector('h1');
     document.title = view === views[0] ? baseTitle : `${h1.dataset.short || h1.textContent} · ${baseTitle}`;
     if (el && el !== view) el.scrollIntoView();
-    else window.scrollTo(0, 0);
+    else if (!first) window.scrollTo(0, 0);
     if (!first) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
     setMenu(false);
   };
 
+  // Switch views with a short crossfade where supported; otherwise switch at once.
+  const go = () => {
+    if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(() => route(false));
+    else route(false);
+  };
+
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  window.addEventListener('hashchange', () => route(false));
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) setMenu(false); });
+  window.addEventListener('hashchange', go);
   route(true);
+
+  // Once the page is idle, fetch the other views' images so switching feels instant.
+  const warm = () => {
+    if (navigator.connection && navigator.connection.saveData) return;
+    document.querySelectorAll('[data-view] img[loading="lazy"]').forEach(img => {
+      if (img.closest('[data-view]').id !== root.dataset.v) img.loading = 'eager';
+    });
+  };
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1200));
+  window.addEventListener('load', () => idle(warm, { timeout: 3000 }));
 
   /* Key dates: mark what has passed and what is next, using the visitor's local date. */
   const now = new Date();

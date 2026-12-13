@@ -29,10 +29,10 @@ SEARCH = (
     "sponsor logo grids and a credential ladder graphic; a nonprofit association or membership organization site."
 )
 BANNER = (
-    '<div style="background:#e4b713;color:#14182b;padding:10px max(5vw,16px);'
-    "font:600 15px/1.4 'Source Sans 3',system-ui,sans-serif;text-align:center\">"
+    '<div style="background:#e9bd1c;color:#0b1a45;padding:10px max(5vw,16px);'
+    "font:600 14px/1.4 Inter,system-ui,sans-serif;text-align:center\">"
     "Redesign preview, not the official Health Facility Institute website. "
-    'The current site is <a href="https://hfi.org" style="color:#14182b">hfi.org</a>.</div>'
+    'The current site is <a href="https://hfi.org" style="color:#0b1a45">hfi.org</a>.</div>'
 )
 
 
@@ -40,7 +40,7 @@ def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    for d in ("css", "js", "img"):
+    for d in ("fonts", "js", "img"):
         shutil.copytree(ROOT / d, OUT / d)
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     for local, live in DOCS.items():

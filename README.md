@@ -8,11 +8,13 @@ The old site is a six-page WordPress/Divi install. This version is a fast static
 
 ```
 index.html              The whole site: seven views (Home, Symposium, Membership,
-                        Corporate members, About, Resources, Contact)
-css/site.css            Styles, light and dark themes, responsive layout
-js/site.js              View switching, key-date status, contact email composer
-img/                    HFI seal (transparent, from the original 512px site icon),
-                        symposium photos, region map, 40 sponsor logos
+                        Corporate members, About, Resources, Contact), with all
+                        styles inline in <head>
+js/site.js              View switching, image preloading, key-date status,
+                        contact email composer
+fonts/                  Inter variable font, latin subset (SIL Open Font License)
+img/                    WebP images: HFI seal, symposium photos (480 and 850 px
+                        wide), region map, 40 sponsor logos
 docs/                   Current downloads: 2027 Call for Papers (PDF/Word),
                         2026 corporate application, individual application
 scripts/build_preview.py  Builds the shareable preview into dist-preview/
@@ -32,15 +34,22 @@ Then open http://localhost:8000.
 
 ## How the site works
 
-- **One page, seven views.** Each `<section data-view>` in `index.html` is a view, and the URL hash picks which one shows: `#symposium`, `#membership`, `#sponsors`, `#about`, `#resources` or `#contact`. A hash that names something inside a view, such as `#dates`, `#apply`, `#corporate`, `#board` or `#regions`, opens that view and scrolls to it. With JavaScript off, every view simply shows in order, so all content is always in the HTML for search engines.
+- **One page, seven views.** Each `<section data-view>` in `index.html` is a view, and the URL hash picks which one shows: `#symposium`, `#membership`, `#sponsors`, `#about`, `#resources` or `#contact`. A hash that names something inside a view, such as `#dates`, `#apply`, `#corporate`, `#board` or `#regions`, opens that view and scrolls to it. A tiny script in `<head>` picks the view before the first paint, so the page never flashes the wrong content. If you add a sub-anchor, add it to that script's map too. With JavaScript off, every view simply shows in order, so all content is always in the HTML for search engines.
+- **Built for speed.**
+  - Styles are inline, so there's no extra request before first paint.
+  - One self-hosted, preloaded font file (73 KB).
+  - WebP images at display size, with `srcset` so phones get smaller files.
+  - Only the home hero photo loads eagerly. Every other image is lazy, and the other views' images are fetched in the background once the page is idle (skipped when the visitor has Data Saver on).
+  - Views switch with a short crossfade where the browser supports it, turned off for visitors who prefer reduced motion.
+  - Measured on a throttled phone connection (slow 4G, 4× CPU slowdown): fully loaded in 1.3 s, down from 7.7 s on the first version; 392 KB instead of 1.47 MB; no layout shift.
 - **Key dates update themselves.** The timeline on the Symposium view marks dates as *Passed* or *Up next* using the visitor's own date. To change dates, edit the `data-date` attributes and the visible text together.
 - **Contact form.** Nothing is sent from the page. It composes an email to info@hfi.org that the visitor sends from their own email app, or copies. To receive submissions directly instead, connect the form to a form service (Formspree, Netlify Forms, etc.) or a small backend.
-- **Themes.** The site follows the visitor's light or dark system setting. Colours come from the HFI seal: royal blue `#1d3587`, gold `#e4b713`.
-- **Fonts.** Archivo (headings) and Source Sans 3 (body), loaded from Google Fonts.
+- **Themes.** The site follows the visitor's light or dark system setting. Colours come from the HFI seal: deep navy `#0b1a45`, accent blue `#2a46b8`, gold `#e9bd1c`.
+- **Fonts.** Inter, self-hosted from `fonts/`, with a metric-matched Arial fallback so text doesn't jump when the font arrives.
 
 ## Deploying
 
-Any static host works: GitHub Pages, Netlify, Cloudflare Pages, or HFI's existing hosting. Upload `index.html`, `css/`, `js/`, `img/` and `docs/`.
+Any static host works: GitHub Pages, Netlify, Cloudflare Pages, or HFI's existing hosting. Upload `index.html`, `fonts/`, `js/`, `img/` and `docs/`. Turn on gzip or brotli compression and long cache lifetimes for `fonts/` and `img/`.
 
 ## The shareable preview
 
