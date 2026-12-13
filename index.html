@@ -292,6 +292,8 @@ form>.btn{justify-self:start}
 .foot .fgrid>div:last-child p{margin-top:0}
 .legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 .legal p{max-width:none;font-size:13px;color:#8996c2}
+.legal .credit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin:0}
+.credit span+span{color:#b9c3e6;font-weight:500;letter-spacing:.01em}
 @media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* view switches: a quick crossfade where the browser supports it */
@@ -908,7 +910,7 @@ form>.btn{justify-self:start}
   </div>
   <div class="wrap legal">
     <p>Individuals may request copies of HFI’s approved exemption applications and our three most recent annual information returns. A reasonable charge of $1.00 for the first page and 15 cents for each additional page, plus actual postage costs, will be required (IRS Announcement 99-62).</p>
-    <p>© <span id="yr">2026</span> Health Facility Institute</p>
+    <p class="credit"><span>© <span id="yr">2026</span> Health Facility Institute</span><span>Designed by Bridge The Gap</span></p>
   </div>
 </footer>
 
