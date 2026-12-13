@@ -1,0 +1,34 @@
+000 http://www.solidworks.com/ERR | 3D CAD Technology | http://www.solidworks.com/
+200 https://www.aameda.org/ | American Academy of Medical Administrators | http://www.aameda.org/
+200 https://www.ache.org/ | American College of Healthcare Executives | http://www.ache.org/
+200 https://www.ashe.org/ | American Society for Healthcare Engineering | http://www.ashe.org/
+503 http://www.housing.navy.mil/ | Bachelor Housing Worldwide Directory | http://www.housing.navy.mil/
+200 https://www.wisconsin.edu/ | Center for Community and Economic Development | http://www.uwex.edu/ces/cced/index.cfm
+403 http://www.healthdesign.org/ | Center for Health Design | http://www.healthdesign.org/
+200 https://www.wbdg.org:443/ | Construction Criteria Base | http://www.wbdg.org/
+200 https://www.wbdg.org:443/ccb/browse_archive.php?o=64&c=260 | DOD Medical Equipment Guideplates: Room Code Order | http://www.wbdg.org/ccb/browse_archive.php?o=64&c=260
+200 https://www.wbdg.org:443/ccb/browse_cat.php?o=29&c=261 | DOD Space Planning Criteria for Health Facilities | http://www.wbdg.org/ccb/browse_cat.php?o=29&c=261
+403 http://www.hhs.gov/ | Department of Health and Human Services | http://www.hhs.gov/
+200 https://department.va.gov/construction-and-facilities-management/ | Department of Veterans Affairs Office of Construction & Facilities Management | http://www.cfm.va.gov/
+000 http://www.global.ihs.com/ERR | Engineering Data Research and Design Website | http://www.global.ihs.com/
+200 https://www.worldwidemetric.com/ | English to Metric Conversion Website | http://www.worldwidemetric.com/
+200 https://www.fvap.gov/ | Federal Voting Assistance Program | http://www.fvap.gov/
+301 http://www.managementhelp.org/mrktng/mERR | Free Management Library Guide | http://www.managementhelp.org/
+200 https://www.gehealthcare.com/en-us | GE Healthcare | http://www.gehealthcare.com/
+404 https://www.proofrock.com/glossary.html | Glossary of Construction Terms | http://www.proofrock.com/glossary.html
+000 http://hmmscommunity.com/node/351ERR | Hazardous Material Management System | http://hmmscommunity.com/node/351
+200 https://www.healthguideusa.org/ | Health Resources Guide | http://www.healthguideusa.com/
+503 http://www.hhnmag.com/ | Hospitals and Health Networks | http://www.hhnmag.com/
+200 https://www.iccsafe.org/ | International Code Council | http://www.iccsafe.org/
+403 https://www.jointcommission.org/ | The Joint Commission | http://www.jointcommission.org/
+403 http://www.nationalacademies.org/ | The National Academies | http://www.nationalacademies.org/
+200 http://www.ndia.org/ | National Defense Industrial Association | http://www.ndia.org/
+200 https://www.nfpa.org/ | National Fire Protection Association | http://www.nfpa.org/
+503 http://safetycenter.navy.mil/ | Naval Safety Center | http://safetycenter.navy.mil/
+200 https://www.navycs.com/navypublicationinstruction.html | Navy Instructions & Manuals | http://www.navycs.com/navypublicationinstruction.html
+000 http://www.facilities.health.mil/home/ERR | Portfolio Planning & Management Division | http://www.facilities.health.mil/home/
+403 https://www.pmi.org/ | Project Management Institute | http://www.pmi.org/
+200 https://www.tricare.mil/ | TRICARE | http://www.tricare.mil/
+200 https://www.wbdg.org:443/ccb/browse_cat.php?o=29&c=4 | Unified Facilities Criteria | http://www.wbdg.org/ccb/browse_cat.php?o=29&c=4
+200 https://www.wikipedia.org/ | Wikipedia | http://www.wikipedia.org/
+403 https://www.timeanddate.com/worldclock/ | World Time/Date | http://www.timeanddate.com/worldclock

@@ -1,0 +1,207 @@
+{
+ "source": "https://hfi.org/corporate-members/",
+ "captured": "2026-12-13",
+ "members": [
+  {
+   "name": "MillerKnoll",
+   "tier": "Platinum",
+   "logo": "assets/img/logo-millerknoll.jpeg"
+  },
+  {
+   "name": "Baxter",
+   "tier": "Diamond",
+   "logo": "assets/img/logo-baxter.png"
+  },
+  {
+   "name": "HKS",
+   "tier": "Diamond",
+   "logo": "assets/img/HKS_Logo.jpeg"
+  },
+  {
+   "name": "Stantec",
+   "tier": "Diamond",
+   "logo": "assets/img/logo-stantec.png"
+  },
+  {
+   "name": "Walsh",
+   "tier": "Diamond",
+   "logo": "assets/img/walsh.jpeg"
+  },
+  {
+   "name": "Adept Patriot Services",
+   "tier": "Gold",
+   "logo": "assets/img/Adept-Patriot-Services-logo.png"
+  },
+  {
+   "name": "Alesia Architecture",
+   "tier": "Gold",
+   "logo": "assets/img/Alesia-Architecture-logo.jpeg"
+  },
+  {
+   "name": "Apogee Engineers & Architects",
+   "tier": "Gold",
+   "logo": "assets/img/logo-apogee.png"
+  },
+  {
+   "name": "Arcadis",
+   "tier": "Gold",
+   "logo": "assets/img/arcadis-logo-300x100-1.jpeg"
+  },
+  {
+   "name": "CBRE",
+   "tier": "Gold",
+   "logo": "assets/img/logo-CBRE.png"
+  },
+  {
+   "name": "Chesapeake Planning",
+   "tier": "Gold",
+   "logo": "assets/img/logo-chesapeake-planning.jpeg"
+  },
+  {
+   "name": "Concourse Federal Group",
+   "tier": "Gold",
+   "logo": "assets/img/logo-concourse.jpeg"
+  },
+  {
+   "name": "Endeavor Initial Outfitting",
+   "tier": "Gold",
+   "logo": "assets/img/endeavor-logo.png"
+  },
+  {
+   "name": "FFE Engineering & Architecture",
+   "tier": "Gold",
+   "logo": "assets/img/ffe_logo_navy-300x100-1.jpeg"
+  },
+  {
+   "name": "Guidon Design",
+   "tier": "Gold",
+   "logo": "assets/img/logo-guidon.jpeg"
+  },
+  {
+   "name": "HDR Inc.",
+   "tier": "Gold",
+   "logo": "assets/img/HDR-logo.png"
+  },
+  {
+   "name": "IMEG",
+   "tier": "Gold",
+   "logo": "assets/img/imeg_logo.png"
+  },
+  {
+   "name": "Introba",
+   "tier": "Gold",
+   "logo": "assets/img/Introba-300x100-1.jpeg"
+  },
+  {
+   "name": "Kimball International",
+   "tier": "Gold",
+   "logo": "assets/img/logo-kimball2025.png"
+  },
+  {
+   "name": "Leo A Daly",
+   "tier": "Gold",
+   "logo": "assets/img/leoadaly.jpeg"
+  },
+  {
+   "name": "MBP",
+   "tier": "Gold",
+   "logo": "assets/img/logo-MBP.jpg",
+   "note": "Live site mislabels this logo as \"Midmark\"; image shows MBP. Confirm with HFI."
+  },
+  {
+   "name": "Midmark",
+   "tier": "Gold",
+   "logo": "assets/img/midmark-logo-300x100-1.jpeg"
+  },
+  {
+   "name": "NIKA Solutions",
+   "tier": "Gold",
+   "logo": "assets/img/nikasolutions-logo.jpeg"
+  },
+  {
+   "name": "Paladin Healthcare",
+   "tier": "Gold",
+   "logo": "assets/img/paladin-logo3.jpeg"
+  },
+  {
+   "name": "RGS",
+   "tier": "Gold",
+   "logo": "assets/img/rgs_logo.png"
+  },
+  {
+   "name": "RLF Architects",
+   "tier": "Gold",
+   "logo": "assets/img/logo-rlf-2025.png"
+  },
+  {
+   "name": "Robins & Morton",
+   "tier": "Gold",
+   "logo": "assets/img/Robins-Morton-Logo-300x100-1.jpeg"
+  },
+  {
+   "name": "Royce Construction Services",
+   "tier": "Gold",
+   "logo": "assets/img/logo-RCS.png"
+  },
+  {
+   "name": "SS&A",
+   "tier": "Gold",
+   "logo": "assets/img/ssa_new_2021.jpeg"
+  },
+  {
+   "name": "SIOTS",
+   "tier": "Gold",
+   "logo": "assets/img/siots.jpeg"
+  },
+  {
+   "name": "Smith Group",
+   "tier": "Gold",
+   "logo": "assets/img/Smith-Group-logo.jpeg"
+  },
+  {
+   "name": "2/90 Sign Systems",
+   "tier": "Gold",
+   "logo": "assets/img/logo-290.png"
+  },
+  {
+   "name": "United Valor Medical",
+   "tier": "Gold",
+   "logo": "assets/img/UVM-Logo-300x100-1.jpeg"
+  },
+  {
+   "name": "Walter P Moore",
+   "tier": "Gold",
+   "logo": "assets/img/logo-WalterPMoore.png"
+  },
+  {
+   "name": "Workplace Solutions",
+   "tier": "Gold",
+   "logo": "assets/img/logo-workspace-solutions.jpeg"
+  },
+  {
+   "name": "Bodwe Professional Services",
+   "tier": "Silver",
+   "logo": "assets/img/logo-Bodwe.jpg"
+  },
+  {
+   "name": "ESA South",
+   "tier": "Silver",
+   "logo": "assets/img/logo-esa.png"
+  },
+  {
+   "name": "EwingCole",
+   "tier": "Silver",
+   "logo": "assets/img/logo-ewing-cole.png"
+  },
+  {
+   "name": "Forvis Mazars",
+   "tier": "Silver",
+   "logo": "assets/img/logo-Forvis-Mazars.jpg"
+  },
+  {
+   "name": "Mocacom Healthcare Technologies",
+   "tier": "Silver",
+   "logo": "assets/img/logo-mocacom.png"
+  }
+ ]
+}
