@@ -26,6 +26,8 @@ site/                   Everything that gets published, and nothing else
   docs/                 2027 Call for Papers (PDF/Word), 2026 corporate
                         application, individual application
 netlify.toml            Tells Netlify to publish site/
+.github/workflows/pages.yml  Publishes the test site to GitHub Pages on every push
+scripts/build_staging.py  Builds that test site into dist-staging/
 scripts/build_preview.py  Builds the shareable preview into dist-preview/
 research/               Scan of the original site: notes, page copy, link check,
                         sponsor roster, full-page screenshots
@@ -63,7 +65,7 @@ Publish the `site/` folder. There is no build command.
 
 - **Netlify (recommended).** Connect this repository. `netlify.toml` already sets the publish directory to `site`. Redirects, headers, compression and the 404 page all work automatically.
 - **Cloudflare Pages.** Connect this repository, leave the build command empty and set the build output directory to `site`. Redirects, headers, compression and the 404 page all work automatically.
-- **GitHub Pages.** Pages on a private repository needs a paid GitHub plan, or the repository made public. It ignores `_redirects` and `_headers`. Old addresses still redirect, through `404.html` in the browser rather than as permanent server redirects.
+- **GitHub Pages.** This repository already uses Pages for the test site (below). To make Pages the real hfi.org host instead, remove the banner and noindex steps from `scripts/build_staging.py` and add hfi.org as the custom domain under **Settings → Pages**. Pages ignores `_redirects` and `_headers`. Old addresses still redirect, but through `404.html` in the browser rather than as permanent server redirects.
 
 **Pointing hfi.org at the new host.** Whoever manages the hfi.org domain changes only the website records (the `A`/`CNAME` records for `hfi.org` and `www`), following the host's instructions.
 - Leave the `MX` records and any `TXT` records for email untouched, or email to info@hfi.org stops.
@@ -114,6 +116,17 @@ Run December 15, 2026, against the finished site on a simulated mid-range phone 
 - **Gradient bands:** text there can't be checked automatically, so its contrast was calculated against the lightest point of each gradient. Every colour passes 4.5:1; the lowest is 4.9:1.
 - **Fixed during the audit:** the gold step numbers were 4.07:1 on white and are now 6.0:1.
 - **Still open:** Lighthouse's remaining notes are about compression and cache lifetimes, which Netlify and Cloudflare Pages provide, plus about 13 KB of styles that belong to views other than the one on screen. That's expected on a single-page site.
+
+## Test site on GitHub Pages
+
+Every push to `main` publishes a test copy at **https://kes30033.github.io/HFI-Project/**, through `.github/workflows/pages.yml`. The test copy:
+- carries the "Redesign preview, not the official HFI website" banner;
+- tells search engines not to index it, so Google keeps sending people to hfi.org;
+- works under the `/HFI-Project/` folder, including the 404 page.
+
+One-time setup: in the repository, go to **Settings → Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**. Then open the **Actions** tab, choose **Deploy test site to GitHub Pages**, and click **Run workflow**, or simply push a change.
+
+Build it locally with `python3 scripts/build_staging.py /HFI-Project`.
 
 ## The shareable preview
 
