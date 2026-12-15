@@ -178,9 +178,9 @@ HFI should approve these changes before launch.
 ## Open questions for HFI
 
 These are tracked in the **HFI website sign-off checklist**, a shared doc with an answer column for each item:
-- The 36th-or-37th question
 - The agenda, registration link and hotel room block
-- The 2027 board (two terms end in 2026) and headshots
+- Amy Schaap's bio, credentials and term; Jim Reichart's term (listed through 2026); headshots for everyone
+- The 2027 Call for Papers document still calls the event the 37th; HFI confirmed the 36th
 - Platinum pricing and the 2027 sponsor list
 - Approval of the Resources changes and the site text
 - A vector seal, larger photos and a newer membership application
