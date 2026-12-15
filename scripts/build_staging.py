@@ -5,9 +5,13 @@ The test site is the real site (site/) plus:
   1. the "Redesign preview" banner, so nobody mistakes it for HFI's website;
   2. a noindex tag, so search engines keep sending people to hfi.org;
   3. the 404 page's <base> set to the folder the site is served from
-     (for example /HFI-Project/ on GitHub Pages).
+     (for example /HFI-Project/ on GitHub Pages);
+  4. the link-preview image and page address pointed at the test site, because
+     https://hfi.org/img/og-image.jpg doesn't exist until launch, and apps that
+     can't load it show some other picture from the page instead.
 
-Run from the repository root:  python3 scripts/build_staging.py /HFI-Project
+Run from the repository root:
+  python3 scripts/build_staging.py /HFI-Project https://kes30033.github.io/HFI-Project
 The GitHub Actions workflow in .github/workflows/pages.yml runs it on every push.
 """
 from pathlib import Path
@@ -24,6 +28,7 @@ OUT = ROOT / "dist-staging"
 
 def main() -> None:
     base = (sys.argv[1] if len(sys.argv) > 1 else "").rstrip("/") + "/"
+    site_url = (sys.argv[2] if len(sys.argv) > 2 else "").rstrip("/")
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SITE, OUT)
@@ -34,6 +39,16 @@ def main() -> None:
     if "<body>\n" not in html:
         raise SystemExit("Could not find <body> in index.html")
     html = html.replace("<body>\n", "<body>\n" + BANNER + "\n", 1)
+    if site_url:
+        for old, new in (
+            ('<meta property="og:image" content="https://hfi.org/img/og-image.jpg">',
+             f'<meta property="og:image" content="{site_url}/img/og-image.jpg">'),
+            ('<meta property="og:url" content="https://hfi.org/">',
+             f'<meta property="og:url" content="{site_url}/">'),
+        ):
+            if old not in html:
+                raise SystemExit(f"Could not find {old} in index.html")
+            html = html.replace(old, new, 1)
     index.write_text(html, encoding="utf-8")
 
     page404 = OUT / "404.html"

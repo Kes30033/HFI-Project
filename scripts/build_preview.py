@@ -6,6 +6,7 @@ The preview differs from the production site in three ways:
   2. Document links point at the files currently live on hfi.org, because the
      preview host cannot serve Word or PDF files.
   3. The page title reads "HFI website redesign".
+  4. Its link-preview picture is the HFI share image (img/og-image.jpg).
 
 Run from the repository root:  python3 scripts/build_preview.py
 """
@@ -50,7 +51,7 @@ def main() -> None:
         html = html.replace(f'href="{local}"', f'href="{live}"')
     html = html.replace(
         "<title>Health Facility Institute</title>",
-        f'<title>{TITLE}</title>\n<meta name="claude:search" content="{SEARCH}">',
+        f'<title>{TITLE}</title>\n<link rel="artifact-thumbnail" href="img/og-image.jpg">\n<meta name="claude:search" content="{SEARCH}">',
         1,
     )
     html = html.replace("<body>\n", "<body>\n" + BANNER + "\n", 1)

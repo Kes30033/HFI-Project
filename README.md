@@ -127,6 +127,7 @@ Every push to `main` publishes a test copy at **https://kes30033.github.io/HFI-P
 - carries the "Redesign preview, not the official HFI website" banner;
 - tells search engines not to index it, so Google keeps sending people to hfi.org;
 - works under the `/HFI-Project/` folder, including the 404 page.
+- shows the HFI share image when its link is posted in a message or on social media. The live site points at `https://hfi.org/img/og-image.jpg`, which only exists after launch, so the test copy points at its own copy instead.
 
 One-time setup: in the repository, go to **Settings → Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**. Then open the **Actions** tab, choose **Deploy test site to GitHub Pages**, and click **Run workflow**, or simply push a change.
 
@@ -142,6 +143,7 @@ This writes `dist-preview/`, which is the site plus three changes:
 - a banner saying it is a redesign preview, not the official site;
 - document links pointed at the files currently live on hfi.org (the preview host cannot serve Word or PDF files);
 - the title "HFI website redesign".
+- the HFI share image as its link-preview picture.
 
 `dist-preview/` is git-ignored.
 
