@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Health Facility Institute</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32">
+<script>
+/* Old WordPress addresses -> the new site, for hosts that don't read _redirects.
+   Keep in step with _redirects. */
+{
+  const p = location.pathname.replace(/\/+$/, '').toLowerCase();
+  const up = '/site2024/wp-content/uploads/';
+  const pages = { '/home': '/', '/symposiums': '/#symposium', '/corporate-members': '/#sponsors', '/membership': '/#membership', '/board': '/#board', '/links': '/#resources', '/feed': '/', '/wp-sitemap.xml': '/sitemap.xml' };
+  const docs = {
+    '2026/09/2027-hfi-call-for-papers.pdf': '2027-HFI-Call-for-Papers.pdf',
+    '2026/09/2027-hfi-call-for-papers.docx': '2027-HFI-Call-for-Papers.docx',
+    '2026/02/corporate-member-benefits-and-application-form-2026.docx': 'Corporate-Member-Benefits-and-Application-Form-2026.docx',
+    '2025/02/corporate-member-benefits-and-application-form-2025.docx': 'Corporate-Member-Benefits-and-Application-Form-2026.docx',
+    '2024/02/hfi_application_for_membership_080219.doc': 'HFI_Application_for_Membership_080219.doc'
+  };
+  let to = pages[p];
+  if (!to && p.startsWith(up)) to = docs[p.slice(up.length)] ? '/docs/' + docs[p.slice(up.length)] : '/';
+  else if (!to && p.startsWith('/site2024')) to = '/';
+  if (to) location.replace(to);
+}
+</script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin-var.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070c1c);--ink:light-dark(#0c1326,#e8ebf4);--line:light-dark(#e6e6e9,#1d2846);--soft:light-dark(#f5f5f2,#0c1329);--navy:light-dark(#0b1a45,#0a1536)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-height:66px;max-width:1200px;margin:auto;color:inherit;text-decoration:none;font-weight:650;letter-spacing:-.025em;font-size:17px}
+.brand img{width:36px;height:36px}
+main{flex:1;display:grid;place-items:center;padding:clamp(56px,8vw,112px) max(5vw,16px);color:#fff;background:radial-gradient(55% 75% at 88% 0%,rgba(70,104,230,.38),transparent 70%),var(--navy)}
+.box{max-width:620px}
+h1{margin:0 0 .4em;font-size:clamp(34px,4.6vw,52px);line-height:1.04;letter-spacing:-.04em;font-weight:650}
+p{margin:0 0 1.4em;color:#c9d2f2;font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+nav a:first-child{background:#e9bd1c;border-color:#e9bd1c;color:#0b1a45}
+nav a:hover{background:rgba(255,255,255,.12)}nav a:first-child:hover{background:#f3cc3a}
+a:focus-visible{outline:2px solid #e9bd1c;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/img/seal-128.webp" alt="" width="36" height="36">Health Facility Institute</a></header>
+<main>
+  <div class="box">
+    <h1>We couldn’t find that page</h1>
+    <p>The Health Facility Institute website has moved to a new design. Everything from the old site is still here.</p>
+    <nav aria-label="Site sections">
+      <a href="/">Home</a>
+      <a href="/#symposium">2027 Symposium</a>
+      <a href="/#membership">Membership</a>
+      <a href="/#sponsors">Corporate members</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</main>
+</body>
+</html>

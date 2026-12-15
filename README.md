@@ -4,19 +4,28 @@ A ground-up rebuild of [hfi.org](https://hfi.org), the website of the Health Fac
 
 The old site is a six-page WordPress/Divi install. This version is a fast static site with no build step, no database and no plugins.
 
+**Lighthouse, mobile:** Performance 98 · Accessibility 100 · Best Practices 100 · SEO 100.
+
 ## What's here
 
 ```
-index.html              The whole site: seven views (Home, Symposium, Membership,
-                        Corporate members, About, Resources, Contact), with all
-                        styles inline in <head>
-js/site.js              View switching, image preloading, key-date status,
+site/                   Everything that gets published, and nothing else
+  index.html            The whole site: seven views (Home, Symposium, Membership,
+                        Corporate members, About, Resources, Contact), styles
+                        inline in <head>
+  404.html              Not-found page; also redirects old WordPress addresses
+                        on hosts that don't read _redirects
+  _redirects            Permanent redirects from old hfi.org addresses
+                        (Netlify, Cloudflare Pages)
+  _headers              Security and caching headers (Netlify, Cloudflare Pages)
+  robots.txt, sitemap.xml
+  js/site.js            View switching, image preloading, key-date status,
                         contact email composer
-fonts/                  Inter variable font, latin subset (SIL Open Font License)
-img/                    WebP images: HFI seal, symposium photos (480 and 850 px
-                        wide), region map, 40 sponsor logos
-docs/                   Current downloads: 2027 Call for Papers (PDF/Word),
-                        2026 corporate application, individual application
+  fonts/                Inter variable font, latin subset (SIL Open Font License)
+  img/                  WebP images, share image (og-image.jpg), browser icons
+  docs/                 2027 Call for Papers (PDF/Word), 2026 corporate
+                        application, individual application
+netlify.toml            Tells Netlify to publish site/
 scripts/build_preview.py  Builds the shareable preview into dist-preview/
 research/               Scan of the original site: notes, page copy, link check,
                         sponsor roster, full-page screenshots
@@ -24,32 +33,87 @@ research/               Scan of the original site: notes, page copy, link check,
 
 ## Running it locally
 
-From the repository root:
-
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory site
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. This simple server doesn't serve `404.html` or read `_redirects`; Netlify and Cloudflare Pages do.
 
 ## How the site works
 
-- **One page, seven views.** Each `<section data-view>` in `index.html` is a view, and the URL hash picks which one shows: `#symposium`, `#membership`, `#sponsors`, `#about`, `#resources` or `#contact`. A hash that names something inside a view, such as `#dates`, `#apply`, `#corporate`, `#board` or `#regions`, opens that view and scrolls to it. A tiny script in `<head>` picks the view before the first paint, so the page never flashes the wrong content. If you add a sub-anchor, add it to that script's map too. With JavaScript off, every view simply shows in order, so all content is always in the HTML for search engines.
+- **One page, seven views.**
+  - Each `<section data-view>` in `index.html` is a view, and the URL hash picks which one shows: `#symposium`, `#membership`, `#sponsors`, `#about`, `#resources` or `#contact`.
+  - A hash that names something inside a view, such as `#dates`, `#apply`, `#corporate`, `#board` or `#regions`, opens that view and scrolls to it.
+  - A tiny script in `<head>` picks the view before the first paint, so the wrong content never flashes. If you add a sub-anchor, add it to that script's map too.
+  - With JavaScript off, every view shows in order, so all content is always in the HTML for search engines.
 - **Built for speed.**
   - Styles are inline, so there's no extra request before first paint.
   - One self-hosted, preloaded font file (73 KB).
   - WebP images at display size, with `srcset` so phones get smaller files.
-  - Only the home hero photo loads eagerly. Every other image is lazy, and the other views' images are fetched in the background once the page is idle (skipped when the visitor has Data Saver on).
+  - On the home view, the hero photo is requested from `<head>` at high priority. Every other image is lazy, and the other views' images are fetched in the background once the page is idle (skipped when the visitor has Data Saver on).
   - Views switch with a short crossfade where the browser supports it, turned off for visitors who prefer reduced motion.
-  - Measured on a throttled phone connection (slow 4G, 4× CPU slowdown): fully loaded in 1.3 s, down from 7.7 s on the first version; 392 KB instead of 1.47 MB; no layout shift.
 - **Key dates update themselves.** The timeline on the Symposium view marks dates as *Passed* or *Up next* using the visitor's own date. To change dates, edit the `data-date` attributes and the visible text together.
-- **Contact form.** Nothing is sent from the page. It composes an email to info@hfi.org that the visitor sends from their own email app, or copies. To receive submissions directly instead, connect the form to a form service (Formspree, Netlify Forms, etc.) or a small backend.
+- **Contact form.** Nothing is sent from the page. It composes an email to info@hfi.org that the visitor sends from their own email app, or copies. To receive submissions directly instead, connect the form to a form service (Formspree, Netlify Forms, etc.).
 - **Themes.** The site follows the visitor's light or dark system setting. Colours come from the HFI seal: deep navy `#0b1a45`, accent blue `#2a46b8`, gold `#e9bd1c`.
-- **Fonts.** Inter, self-hosted from `fonts/`, with a metric-matched Arial fallback so text doesn't jump when the font arrives.
+- **Fonts.** Inter, self-hosted from `site/fonts/`, with a metric-matched Arial fallback so text doesn't jump when the font arrives. The font is cached for a year, so give it a new file name if it ever changes.
 
 ## Deploying
 
-Any static host works: GitHub Pages, Netlify, Cloudflare Pages, or HFI's existing hosting. Upload `index.html`, `fonts/`, `js/`, `img/` and `docs/`. Turn on gzip or brotli compression and long cache lifetimes for `fonts/` and `img/`.
+Publish the `site/` folder. There is no build command.
+
+- **Netlify (recommended).** Connect this repository. `netlify.toml` already sets the publish directory to `site`. Redirects, headers, compression and the 404 page all work automatically.
+- **Cloudflare Pages.** Connect this repository, leave the build command empty and set the build output directory to `site`. Redirects, headers, compression and the 404 page all work automatically.
+- **GitHub Pages.** Pages on a private repository needs a paid GitHub plan, or the repository made public. It ignores `_redirects` and `_headers`. Old addresses still redirect, through `404.html` in the browser rather than as permanent server redirects.
+
+**Pointing hfi.org at the new host.** Whoever manages the hfi.org domain changes only the website records (the `A`/`CNAME` records for `hfi.org` and `www`), following the host's instructions.
+- Leave the `MX` records and any `TXT` records for email untouched, or email to info@hfi.org stops.
+- Keep the old WordPress hosting until the new site is live and checked.
+
+**If the final address isn't https://hfi.org,** update it in `site/index.html` (canonical link, `og:` tags, structured data), `site/sitemap.xml` and `site/robots.txt`.
+
+## Old hfi.org links
+
+Old addresses keep working, so links in past emails, bookmarks and search results don't break.
+
+| Old address | Goes to |
+| --- | --- |
+| `/symposiums/` | `/#symposium` |
+| `/corporate-members/` | `/#sponsors` |
+| `/membership/` | `/#membership` |
+| `/board/` | `/#board` |
+| `/links/` | `/#resources` |
+| `/home/`, `/feed/`, anything else under `/site2024/` | `/` |
+| `/wp-sitemap.xml` | `/sitemap.xml` |
+| The five documents under `/site2024/wp-content/uploads/…` | The same files in `/docs/` (the 2025 corporate form goes to the 2026 one) |
+
+`_redirects` makes these permanent (301) redirects on Netlify and Cloudflare Pages. `404.html` redirects the same addresses in the browser on any other host. If you change one list, change the other.
+
+## Search and sharing
+
+- One canonical address (`https://hfi.org/`), a sitemap and robots file.
+- Structured data for search engines:
+  - **HFI as an organization:** name, logo, address, email, founding year.
+  - **The 2027 Symposium as an event:** dates, venue and address. This lets Google show it as an event result.
+- A 1200×630 share image (`img/og-image.jpg`) with title and description tags, so links posted to LinkedIn, Slack, email or text messages show a proper preview card.
+
+## Audit
+
+Run December 15, 2026, against the finished site on a simulated mid-range phone with slow 4G, the same conditions Google uses for its mobile scores.
+
+| Check | Result |
+| --- | --- |
+| Lighthouse Performance | 98 (three runs) |
+| Lighthouse Accessibility | 100 |
+| Lighthouse Best Practices | 100 |
+| Lighthouse SEO | 100 |
+| First content on screen | 0.8 s |
+| Largest content on screen | 2.3–2.4 s (Google's "good" limit is 2.5 s) |
+| Layout shift | 0 |
+| axe-core (WCAG 2.2 AA and best practices) | No violations on any of the 7 views, in light and dark mode, on desktop and phone |
+
+- **Gradient bands:** text there can't be checked automatically, so its contrast was calculated against the lightest point of each gradient. Every colour passes 4.5:1; the lowest is 4.9:1.
+- **Fixed during the audit:** the gold step numbers were 4.07:1 on white and are now 6.0:1.
+- **Still open:** Lighthouse's remaining notes are about compression and cache lifetimes, which Netlify and Cloudflare Pages provide, plus about 13 KB of styles that belong to views other than the one on screen. That's expected on a single-page site.
 
 ## The shareable preview
 
@@ -57,7 +121,7 @@ Any static host works: GitHub Pages, Netlify, Cloudflare Pages, or HFI's existin
 python3 scripts/build_preview.py
 ```
 
-This writes `dist-preview/`, which is the production site plus three changes:
+This writes `dist-preview/`, which is the site plus three changes:
 - a banner saying it is a redesign preview, not the official site;
 - document links pointed at the files currently live on hfi.org (the preview host cannot serve Word or PDF files);
 - the title "HFI website redesign".
@@ -86,28 +150,25 @@ This writes `dist-preview/`, which is the production site plus three changes:
 - Typos fixed in the Patti Rowland bio ("Causality" is now "casualty"). Some "Read more" text was tightened.
 - Every logo and photo has alt text, every link uses `https://`, and the seal is a transparent image instead of a PNG with a dark background baked in.
 
-**Resources (old "Links" page)**: 34 links became 21, grouped by topic.
-- *Removed as dead, or redirecting somewhere unrelated:* Glossary of Construction Terms (proofrock.com, 404), Center for Community and Economic Development (uwex.edu), Hazardous Material Management System (hmmscommunity.com), Engineering Data Research and Design (global.ihs.com), Free Management Library (redirect loop), Portfolio Planning & Management Division (facilities.health.mil, unreachable).
-- *Replaced:*
+**Resources (old "Links" page):** 34 links became 21, grouped by topic. 17 were kept, 4 replaced and 13 removed.
+- *Removed because they no longer work (5):* Glossary of Construction Terms (proofrock.com, 404), Center for Community and Economic Development (uwex.edu), Hazardous Material Management System (hmmscommunity.com), Engineering Data Research and Design (global.ihs.com), Free Management Library (redirect loop).
+- *Removed as off-topic or vendor-specific (8):* 3D CAD Technology (SOLIDWORKS), GE Healthcare, Health Resources Guide, Bachelor Housing Worldwide Directory, Federal Voting Assistance Program, English to Metric Conversion, Wikipedia, World Time/Date.
+- *Replaced with current pages (4):*
   - Navy Instructions & Manuals (navycs.com, unofficial) → Department of the Navy Issuances (secnav.navy.mil/doni)
   - Naval Safety Center → Naval Safety Command
-  - PPMD → Military Health System facilities (health.mil)
+  - Portfolio Planning & Management Division (facilities.health.mil, unreachable) → Military Health System facilities (health.mil)
   - Hospitals & Health Networks magazine (unreachable) → American Hospital Association
-  - The UFC and DoD Space Planning links now go to WBDG's current pages.
-- *Removed as off-topic or vendor-specific:* 3D CAD Technology (SOLIDWORKS), GE Healthcare, Health Resources Guide, Bachelor Housing Worldwide Directory, Federal Voting Assistance Program, English to Metric Conversion, Wikipedia, World Time/Date.
+- The UFC and DoD Space Planning links now go to WBDG's current pages.
 
-HFI should approve these removals before launch.
+HFI should approve these changes before launch.
 
 ## Open questions for HFI
 
-1. **36th or 37th Symposium?** The old website says the April 2027 event is the 36th. The 2027 Call for Papers says 37th. The new site says "2027 Symposium" until this is confirmed.
-2. **Call for Papers deadline.** The document says "Monday, November 24th, 2026", but November 24, 2026 is a Tuesday.
-3. **Platinum corporate membership.** It isn't in the 2026 corporate application, so the site shows "By arrangement". Price and benefits are needed.
-4. **Hotel room block link.** Still "coming soon".
-5. **Symposium registration link** and the published agenda (planned for December 11, 2026).
-6. **Board photos.** Initials are shown as placeholders.
-7. **Individual membership application.** The current file is a 2019 `.doc`. A refreshed `.docx` or PDF would be better.
-8. **Sponsor website links.** Logos aren't linked. Linking them would be an added benefit to offer sponsors.
-9. **Past symposiums.** An archive of themes, locations and photos would add depth.
-10. **Region 2 (West Coast) and Region 6 (Air Force)** are vacant. Should the site invite volunteers?
-11. **Contact email routing.** Every role currently uses info@hfi.org. Should the site keep that, or list role-specific addresses?
+These are tracked in the **HFI website sign-off checklist**, a shared doc with an answer column for each item:
+- The 36th-or-37th question
+- The agenda, registration link and hotel room block
+- The 2027 board (two terms end in 2026) and headshots
+- Platinum pricing and the 2027 sponsor list
+- Approval of the Resources changes and the site text
+- A vector seal, larger photos and a newer membership application
+- Hosting, domain access, the contact form, and who edits the site after launch

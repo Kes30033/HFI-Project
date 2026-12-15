@@ -1,0 +1,29 @@
+# Old WordPress addresses on hfi.org -> the new site. Permanent (301) redirects.
+# Read by Netlify and Cloudflare Pages. On other hosts, 404.html redirects the
+# same addresses in the browser. Keep the two lists in step.
+
+# Pages
+/home/                /             301
+/home                 /             301
+/symposiums/          /#symposium   301
+/symposiums           /#symposium   301
+/corporate-members/   /#sponsors    301
+/corporate-members    /#sponsors    301
+/membership/          /#membership  301
+/membership           /#membership  301
+/board/               /#board       301
+/board                /#board       301
+/links/               /#resources   301
+/links                /#resources   301
+/feed/                /             301
+/wp-sitemap.xml       /sitemap.xml  301
+
+# Documents linked from old pages and emails
+/site2024/wp-content/uploads/2026/09/2027-HFI-Call-for-Papers.pdf    /docs/2027-HFI-Call-for-Papers.pdf    301
+/site2024/wp-content/uploads/2026/09/2027-HFI-Call-for-Papers.docx   /docs/2027-HFI-Call-for-Papers.docx   301
+/site2024/wp-content/uploads/2026/02/Corporate-Member-Benefits-and-Application-Form-2026.docx   /docs/Corporate-Member-Benefits-and-Application-Form-2026.docx   301
+/site2024/wp-content/uploads/2025/02/Corporate-Member-Benefits-and-Application-Form-2025.docx   /docs/Corporate-Member-Benefits-and-Application-Form-2026.docx   301
+/site2024/wp-content/uploads/2024/02/HFI_Application_for_Membership_080219.doc   /docs/HFI_Application_for_Membership_080219.doc   301
+
+# Anything else from the old WordPress install
+/site2024/*           /             301

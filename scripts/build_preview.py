@@ -13,6 +13,7 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
 OUT = ROOT / "dist-preview"
 LIVE = "https://hfi.org/site2024/wp-content/uploads/"
 DOCS = {
@@ -41,8 +42,8 @@ def main() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir()
     for d in ("fonts", "js", "img"):
-        shutil.copytree(ROOT / d, OUT / d)
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+        shutil.copytree(SITE / d, OUT / d)
+    html = (SITE / "index.html").read_text(encoding="utf-8")
     for local, live in DOCS.items():
         if f'href="{local}"' not in html:
             raise SystemExit(f"Expected link not found: {local}")

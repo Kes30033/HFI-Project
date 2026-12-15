@@ -1,0 +1,3 @@
+# Netlify: publish only the site/ folder (research notes and scripts stay private).
+[build]
+  publish = "site"
