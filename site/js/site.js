@@ -38,8 +38,12 @@
 
   // Switch views with a short crossfade where supported; otherwise switch at once.
   const go = () => {
-    if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(() => route(false));
-    else route(false);
+    if (document.startViewTransition && !reduceMotion.matches) {
+      const t = document.startViewTransition(() => route(false));
+      // A quick second click cancels the first fade; that's expected, not an error.
+      t.ready.catch(() => {});
+      t.finished.catch(() => {});
+    } else route(false);
   };
 
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
