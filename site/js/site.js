@@ -52,15 +52,46 @@
   window.addEventListener('hashchange', go);
   route(true);
 
-  // Once the page is idle, fetch the other views' images so switching feels instant.
+  // Background image loading, main photos first, so switching sections feels instant.
+  const mainPhoto = view => view.querySelector('.hero-pic img, .photo');
+  const loaded = img => new Promise(done => {
+    if (img.complete) return done();
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+  const loadNow = (img, urgent) => {
+    if (urgent) img.fetchPriority = 'high';
+    img.loading = 'eager';
+    return loaded(img);
+  };
+  const loadRest = view => view.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+
+  // Once the page is idle: every other section's main photo, then everything else.
+  // Skipped when the visitor has Data Saver on.
   const warm = () => {
     if (navigator.connection && navigator.connection.saveData) return;
-    document.querySelectorAll('[data-view] img[loading="lazy"]').forEach(img => {
-      if (img.closest('[data-view]').id !== root.dataset.v) img.loading = 'eager';
-    });
+    const others = views.filter(v => v.id !== root.dataset.v);
+    const mains = others.map(mainPhoto).filter(Boolean);
+    Promise.all(mains.map(img => loadNow(img, false))).then(() => others.forEach(loadRest));
   };
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1200));
   window.addEventListener('load', () => idle(warm, { timeout: 3000 }));
+
+  // The moment a visitor points at, focuses or touches a link to another section,
+  // jump that section's main photo to the front of the queue, then load the rest of it.
+  const prime = id => {
+    const el = id ? document.getElementById(id) : views[0];
+    const view = el && el.closest('[data-view]');
+    if (!view || view.id === root.dataset.v || view.dataset.primed) return;
+    view.dataset.primed = '1';
+    const main = mainPhoto(view);
+    (main ? loadNow(main, true) : Promise.resolve()).then(() => loadRest(view));
+  };
+  const intent = e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) prime(decodeURIComponent(a.getAttribute('href').slice(1)));
+  };
+  ['pointerover', 'focusin', 'touchstart'].forEach(type => document.addEventListener(type, intent, { passive: true }));
 
   /* Key dates: mark what has passed and what is next, using the visitor's local date. */
   const now = new Date();

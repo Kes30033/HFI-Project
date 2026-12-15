@@ -4,7 +4,7 @@ A ground-up rebuild of [hfi.org](https://hfi.org), the website of the Health Fac
 
 The old site is a six-page WordPress/Divi install. This version is a fast static site with no build step, no database and no plugins.
 
-**Lighthouse, mobile:** Performance 98 · Accessibility 100 · Best Practices 100 · SEO 100.
+**Lighthouse, mobile:** Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100.
 
 ## What's here
 
@@ -21,7 +21,8 @@ site/                   Everything that gets published, and nothing else
   robots.txt, sitemap.xml
   js/site.js            View switching, image preloading, key-date status,
                         contact email composer
-  fonts/                Inter variable font, latin subset (SIL Open Font License)
+  fonts/                Inter, trimmed to the characters and weights the site
+                        uses (SIL Open Font License)
   img/                  WebP images, share image (og-image.jpg), browser icons
   docs/                 2027 Call for Papers (PDF/Word), 2026 corporate
                         application, individual application
@@ -50,14 +51,17 @@ Then open http://localhost:8000. This simple server doesn't serve `404.html` or 
   - With JavaScript off, every view shows in order, so all content is always in the HTML for search engines.
 - **Built for speed.**
   - Styles are inline, so there's no extra request before first paint.
-  - One self-hosted, preloaded font file (73 KB).
+  - One self-hosted, preloaded font file, trimmed from 73 KB to 29 KB: Latin characters and the punctuation the site uses, weights 400–700, optical size fixed at 24. To add characters (for example Greek or Cyrillic names), rebuild it from Inter with `fontTools`.
   - WebP images at display size, with `srcset` so phones get smaller files.
-  - On the home view, the hero photo is requested from `<head>` at high priority. Every other image is lazy, and the other views' images are fetched in the background once the page is idle (skipped when the visitor has Data Saver on).
-  - Views switch with a short crossfade where the browser supports it, turned off for visitors who prefer reduced motion.
+  - On the home view, the hero photo is requested from `<head>` at high priority. Every other image is lazy.
+  - Each photo carries a tiny blurred copy (about 300 bytes) inside the page, so something shows the instant a section opens, even on a slow connection.
+  - Once the page is idle, the other sections' main photos load in the background, then their remaining images (skipped when the visitor has Data Saver on).
+  - When a visitor points at, focuses or touches a link to another section, that section's main photo jumps to the front of the queue, so it's ready by the time they click.
+  - Views switch with a 0.15-second crossfade where the browser supports it, turned off for visitors who prefer reduced motion.
 - **Key dates update themselves.** The timeline on the Symposium view marks dates as *Passed* or *Up next* using the visitor's own date. To change dates, edit the `data-date` attributes and the visible text together.
 - **Contact form.** Nothing is sent from the page. It composes an email to info@hfi.org that the visitor sends from their own email app, or copies. To receive submissions directly instead, connect the form to a form service (Formspree, Netlify Forms, etc.).
 - **Themes.** The site follows the visitor's light or dark system setting. Colours come from the HFI seal: deep navy `#0b1a45`, accent blue `#2a46b8`, gold `#e9bd1c`.
-- **Fonts.** Inter, self-hosted from `site/fonts/`, with a metric-matched Arial fallback so text doesn't jump when the font arrives. The font is cached for a year, so give it a new file name if it ever changes.
+- **Fonts.** Inter (`site/fonts/inter-v2.woff2`), with a metric-matched Arial fallback so text doesn't jump when the font arrives. The font is cached for a year, so give it a new file name whenever it changes.
 
 ## Deploying
 
@@ -104,12 +108,12 @@ Run December 15, 2026, against the finished site on a simulated mid-range phone 
 
 | Check | Result |
 | --- | --- |
-| Lighthouse Performance | 98 (three runs) |
+| Lighthouse Performance | 99 |
 | Lighthouse Accessibility | 100 |
 | Lighthouse Best Practices | 100 |
 | Lighthouse SEO | 100 |
 | First content on screen | 0.8 s |
-| Largest content on screen | 2.3–2.4 s (Google's "good" limit is 2.5 s) |
+| Largest content on screen | 2.0–2.1 s (Google's "good" limit is 2.5 s) |
 | Layout shift | 0 |
 | axe-core (WCAG 2.2 AA and best practices) | No violations on any of the 7 views, in light and dark mode, on desktop and phone |
 
