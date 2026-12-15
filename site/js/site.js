@@ -53,7 +53,11 @@
   route(true);
 
   // Background image loading, main photos first, so switching sections feels instant.
-  const mainPhoto = view => view.querySelector('.hero-pic img, .photo');
+  // A section's main images: its photo, or for sections without one (Corporate members), its first logos.
+  const mainImages = view => {
+    const photo = view.querySelector('.hero-pic img, .photo');
+    return photo ? [photo] : [...view.querySelectorAll('img')].slice(0, 5);
+  };
   const loaded = img => new Promise(done => {
     if (img.complete) return done();
     img.addEventListener('load', done, { once: true });
@@ -71,7 +75,7 @@
   const warm = () => {
     if (navigator.connection && navigator.connection.saveData) return;
     const others = views.filter(v => v.id !== root.dataset.v);
-    const mains = others.map(mainPhoto).filter(Boolean);
+    const mains = others.flatMap(mainImages);
     Promise.all(mains.map(img => loadNow(img, false))).then(() => others.forEach(loadRest));
   };
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1200));
@@ -84,8 +88,7 @@
     const view = el && el.closest('[data-view]');
     if (!view || view.id === root.dataset.v || view.dataset.primed) return;
     view.dataset.primed = '1';
-    const main = mainPhoto(view);
-    (main ? loadNow(main, true) : Promise.resolve()).then(() => loadRest(view));
+    Promise.all(mainImages(view).map(img => loadNow(img, true))).then(() => loadRest(view));
   };
   const intent = e => {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
